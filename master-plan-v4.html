@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Master Plan Architecture v4.0｜脱婚姻・全ライフサイクル社会化モデル</title>
+<link rel="stylesheet" href="css/teigen.css">
+<style>
+  .spec-label {
+    color: #00ffff;
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  .sys-mark {
+    display: inline-block;
+    background-color: #ffff00;
+    color: #000000;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 1px 6px;
+    border: 2px outset #ffff99;
+    margin-bottom: 4px;
+  }
+  .lead { color: #ccffcc; }
+  .lead strong { color: #ffff66; }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .summary-cell {
+    border: 2px ridge #ffff00;
+    background-color: #111100;
+    padding: 8px;
+    text-align: center;
+    line-height: 1.5;
+  }
+  .summary-cell .k { color: #ffcc66; font-size: 12px; }
+  .summary-cell .v { color: #ffffff; font-weight: bold; font-size: 15px; margin: 3px 0; }
+  .summary-cell .n { color: #99ff99; font-size: 11px; }
+
+  .sub-note { color: #99ccff; font-size: 13px; margin: 4px 0 10px; }
+
+  .axiom {
+    border-left: 6px solid #ff00ff;
+    background-color: #110011;
+    padding: 8px 14px;
+    margin: 10px 0;
+  }
+  .axiom .num {
+    color: #ff66ff;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    margin-right: 6px;
+  }
+  .axiom .ttl { color: #ffffff; font-weight: bold; }
+  .axiom p { margin: 4px 0 0; color: #ccffcc; }
+
+  /* ステージ選択・フェーズタブ */
+  .selector {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 10px 0 0;
+  }
+  .selector button {
+    font-family: inherit;
+    font-size: 13px;
+    color: #ffff66;
+    background-color: #333399;
+    border: 2px outset #9999ff;
+    padding: 6px 6px;
+    cursor: pointer;
+    text-align: left;
+    line-height: 1.5;
+  }
+  .selector button:hover { background-color: #5555cc; color: #ffffff; }
+  .selector button[aria-selected="true"] {
+    background-color: #ffff00;
+    color: #000000;
+    border-style: inset;
+    font-weight: bold;
+  }
+  .selector button .tag {
+    display: block;
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+  }
+  .selector button .cap {
+    display: block;
+    font-size: 11px;
+    font-weight: normal;
+    margin-top: 3px;
+  }
+  .panel {
+    border: 2px solid #ffff00;
+    border-top-width: 4px;
+    background-color: #001122;
+    padding: 12px 16px;
+    margin: 0 0 14px;
+  }
+  .panel[hidden] { display: none; }
+  .panel h3 {
+    color: #ffffff;
+    font-size: 15px;
+    margin: 2px 0 8px;
+  }
+  .panel ul { margin: 6px 0; padding-left: 20px; }
+  .panel li { color: #ccffcc; margin: 4px 0; }
+  .panel ul.bullets { list-style: none; padding-left: 0; }
+  .panel ul.bullets li::before { content: "▸ "; color: #ffff00; }
+  .panel ul.checks { list-style: none; padding-left: 0; }
+  .panel ul.checks li::before { content: "✓ "; color: #00ff00; font-weight: bold; }
+  .kv-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .kv-grid div {
+    border: 1px dotted #00ffff;
+    padding: 5px 8px;
+    font-size: 13px;
+    color: #ffffff;
+  }
+  .kv-grid span { display: block; color: #00ffff; font-size: 11px; }
+
+  .sub-head {
+    color: #ffff66;
+    font-weight: bold;
+    margin: 18px 0 2px;
+    font-size: 15px;
+  }
+  .sub-head .no {
+    color: #000000;
+    background-color: #00ff00;
+    padding: 0 5px;
+    margin-right: 6px;
+    font-family: "Courier New", monospace;
+  }
+
+  .kpi-table td strong { color: #ffff66; }
+  .kpi-table td ul { margin: 0; padding-left: 18px; }
+
+  .card-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .card-row.two { grid-template-columns: repeat(2, 1fr); }
+  .card {
+    border: 2px solid #336699;
+    background-color: #001122;
+    padding: 8px 10px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .card .tag { color: #00ffff; font-family: "Courier New", monospace; font-size: 11px; display: block; }
+  .card .ttl { color: #ffffff; font-weight: bold; display: block; margin: 2px 0 4px; }
+  .card .metric { color: #ffcc66; font-size: 12px; display: block; margin-top: 6px; }
+
+  .note {
+    border: 2px dashed #ffcc00;
+    background-color: #1a1100;
+    padding: 8px 12px;
+    margin: 10px 0;
+    font-size: 13px;
+    color: #ffffcc;
+  }
+  .note strong { color: #ffff00; }
+  .gdp {
+    display: inline-block;
+    background-color: #ffcc00;
+    color: #000000;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    padding: 0 6px;
+    margin-right: 6px;
+  }
+
+  .tier {
+    border: 2px solid;
+    padding: 8px 12px;
+    margin: 0;
+  }
+  .tier.upper { border-color: #ff66ff; background-color: #110011; }
+  .tier.lower { border-color: #00ff00; background-color: #001a00; border-top: none; }
+  .tier .tier-name { color: #ffffff; font-weight: bold; font-size: 15px; }
+  .tier .tier-meta { color: #99ccff; font-size: 12px; margin-bottom: 6px; }
+  .tier .card-row { margin: 6px 0 2px; }
+
+  .safeguard {
+    border: 2px solid #ff3333;
+    background-color: #1a0000;
+    padding: 8px 12px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .safeguard .tag { color: #ff9999; font-family: "Courier New", monospace; font-size: 11px; display: block; }
+  .safeguard .ttl { color: #ffffff; font-weight: bold; display: block; margin: 2px 0 4px; }
+
+  .copy-area { text-align: center; margin: 22px 0 8px; }
+  .copy-btn {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    color: #000000;
+    background-color: #00ff00;
+    border: 3px outset #99ff99;
+    padding: 6px 18px;
+    cursor: pointer;
+  }
+  .copy-btn:active { border-style: inset; }
+  .toast {
+    display: inline-block;
+    margin-top: 8px;
+    color: #ffff00;
+    font-size: 13px;
+    visibility: hidden;
+  }
+  .toast.show { visibility: visible; }
+</style>
+</head>
+<body>
+
+<div class="outer">
+
+  <div class="titlebar">
+    <div class="sys-mark">SYS</div>
+    <h1>Master Plan Architecture v4.0</h1>
+    <div class="sub">脱婚姻・全ライフサイクル社会化モデル</div>
+  </div>
+
+  <div class="marquee-wrap">
+    <span class="marquee-text">お知らせ：本ページは政策の議論のたたき台として作成した個人による試案です。所属組織の公式見解ではありません。</span>
+  </div>
+
+  <div class="navbar">
+    <a href="index.html">トップページ</a>
+    <a href="#axioms">基本公理</a>
+    <a href="#lifecycle">ライフサイクル</a>
+    <a href="#subsystems">サブシステム</a>
+    <a href="#governance">統治ガバナンス</a>
+    <a href="#roadmap">ロードマップ</a>
+  </div>
+
+  <hr class="rainbow-hr">
+
+  <div class="content">
+
+    <div class="spec-label">NATIONAL SOCIAL ARCHITECTURE SPECIFICATION // FINAL INTEGRATED EDITION</div>
+    <p class="lead"><strong>国家社会システム最終統合マスタープラン：脱婚姻・全ライフサイクル社会化モデル</strong><br>
+    従来の「婚姻・世帯」を基礎単位とした再生産システムを解体し、個人の完全な自立とケア・生殖労働の社会化・技術的外部化を実現する国家アーキテクチャの最終仕様書。第1〜第3フェーズによる制度・産業の移行から、第4フェーズにおける人工子宮技術の実用化と統治ガバナンスまでを一貫して定義する。</p>
+
+    <div class="summary-grid">
+      <div class="summary-cell"><div class="k">法的主体単位</div><div class="v">100% 自然人（個人）</div><div class="n">世帯・戸籍・親権を廃止</div></div>
+      <div class="summary-cell"><div class="k">ケア供給モデル</div><div class="v">官民二階建て構造</div><div class="n">基礎無償保障＋民間市場</div></div>
+      <div class="summary-cell"><div class="k">養育・生殖インフラ</div><div class="v">集約キャンパス＆ART</div><div class="n">第4期で人工子宮へ完全移行</div></div>
+      <div class="summary-cell"><div class="k">移行タイムライン</div><div class="v">全4フェーズ（26年+）</div><div class="n">ソフトランディング設計</div></div>
+    </div>
+
+    <!-- ===== Section 01 ===== -->
+    <div class="spec-label" style="margin-top:28px;">Section 01 // Core Axioms</div>
+    <h2 class="section-title" id="axioms" style="margin-top:2px;">■ 1. 国家設計の基本公理（アーキテクチャの原則）</h2>
+    <p class="sub-note">全サブシステムを貫く4つの不変原則</p>
+
+    <div class="axiom">
+      <span class="num">01</span><span class="ttl">完全個人単位主義（Strict Individualism）</span>
+      <p>国家が認識し、課税・給付・権利付与の対象とする法的主体は「自然人（個人）」のみとし、「世帯」「家族」「夫婦」「親権」という法的・行政的単位をすべて廃止する。出生から死まで、すべての社会契約は個人IDに直接紐づく。</p>
+    </div>
+    <div class="axiom">
+      <span class="num">02</span><span class="ttl">再生産プロセスの段階的・完全外部化</span>
+      <p>養育・家事・介護の外部化（第1〜3フェーズ）から、生殖（妊娠・出産）の身体的・技術的外部化（第3〜4フェーズ）へと段階的に移行し、性別および身体的制約に起因する構造的格差と統計的差別をゼロにする。</p>
+    </div>
+    <div class="axiom">
+      <span class="num">03</span><span class="ttl">現物・インフラ直結型再分配</span>
+      <p>世帯維持を前提とした税控除や現金給付を全廃し、すべての財源を「ユニバーサルな現物インフラ」および「個人紐づけの目的別バウチャー」へ直接投入する。私的裁量によるケアの抱え込みと環境格差を根絶する。</p>
+    </div>
+    <div class="axiom">
+      <span class="num">04</span><span class="ttl">統治権力の分立と倫理的歯止め</span>
+      <p>生殖・養育・人口制御が国家インフラへ集約されることに伴う管理社会化・優生思想を防ぐため、人口・生殖管理権を行政府から独立させ、個人の自己決定権と遺伝的多様性を憲法上の不可侵領域として保護する。</p>
+    </div>
+
+    <!-- ===== Section 02 ===== -->
+    <div class="spec-label" style="margin-top:28px;">Section 02 // End-to-End Lifecycle Flow</div>
+    <h2 class="section-title" id="lifecycle" style="margin-top:2px;">■ 2. 全ライフサイクル統合アーキテクチャ（誕生前から死後まで）</h2>
+    <p class="sub-note">ステージを選択して詳細アーキテクチャを確認</p>
+
+    <div class="selector" role="tablist" aria-label="ライフサイクルのステージ" data-group="stage">
+      <button type="button" role="tab" id="stage-tab-1" aria-controls="stage-1" aria-selected="true">
+        <span class="tag">Stage 01｜出生前〜0歳</span>生殖・誕生
+        <span class="cap">ライセンス制代理出産から人工子宮（Ectogenesis）へ進化。出生と同時に個人IDを発行し養育インフラへ直結。</span>
+      </button>
+      <button type="button" role="tab" id="stage-tab-2" aria-controls="stage-2" aria-selected="false" tabindex="-1">
+        <span class="tag">Stage 02｜0歳〜18歳</span>養育・教育
+        <span class="cap">ユニバーサル・育成キャンパス（オプトアウト制）。愛着形成ユニットからタウン型教育、自立個室寮へ段階移行。</span>
+      </button>
+      <button type="button" role="tab" id="stage-tab-3" aria-controls="stage-3" aria-selected="false" tabindex="-1">
+        <span class="tag">Stage 03｜18歳〜現役期</span>成人・就労・生活
+        <span class="cap">婚姻廃止・自由民事契約制。コレクティブ住宅と官民ケア産業による家事外部化、登録メンター制による任意交流。</span>
+      </button>
+      <button type="button" role="tab" id="stage-tab-4" aria-controls="stage-4" aria-selected="false" tabindex="-1">
+        <span class="tag">Stage 04｜高齢期〜死後</span>老後・終末期・死
+        <span class="cap">個人年金と地域包括ケアテック・ラストリゾート保障。血縁相続を廃止し、指定なき遺産はケア基金へ還流。</span>
+      </button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="stage-1" aria-labelledby="stage-tab-1">
+      <div class="spec-label">STAGE 01 // REPRODUCTION &amp; BIRTH（出生前〜0歳）</div>
+      <h3>生殖・誕生：身体的非対称性の解消と個人IDの即時付与</h3>
+      <ul class="bullets">
+        <li>第1〜3フェーズでは国家生殖管理庁のライセンス制による代理出産・高度生殖医療（ART）を運用し、妊娠・出産の身体的負担を外部化。</li>
+        <li>第4フェーズでは人工子宮インフラ（Ectogenesis）へ完全移行し、人間による代理出産を原則廃止。男女間の繁殖コスト差がゼロに到達。</li>
+        <li>出生と同時に固有の「個人ID」が付与され、子どもは自動的に集約型養育インフラへ直結するため、引き渡し拒否・引き取り拒否等の親権紛争が構造的に発生しない。</li>
+      </ul>
+      <div class="kv-grid">
+        <div><span>法的帰属</span>国家公的後見（親権なし）</div>
+        <div><span>費用負担</span>1階公的バウチャー（標準無償）</div>
+        <div><span>生物学的情報</span>医療メタデータとして隔離保管</div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="stage-2" aria-labelledby="stage-tab-2" hidden>
+      <div class="spec-label">STAGE 02 // UPBRINGING &amp; EDUCATION（0歳〜18歳）</div>
+      <h3>養育・教育：家庭環境格差からの切り離しと段階的な自立</h3>
+      <ul class="bullets">
+        <li>原則全児童を対象とするユニバーサル・育成キャンパス（オプトアウト方式）で衣食住・医療・基礎教育を無償で現物保障。家庭養育を希望する場合のみ厳格な審査と全額自己負担を課す。</li>
+        <li>0〜2歳は定員3〜4名の小規模アタッチメント・ユニット、3〜12歳はタウン型育成キャンパス、13〜18歳は自立準備ボーディング（個室寮）へと段階的に移行する。</li>
+        <li>運営主体には多様な教育理念を持つ認定民間法人・NPOの参入を義務づけ、子ども本人および登録メンターがキャンパスやカリキュラムを選択・転籍できる。</li>
+      </ul>
+      <div class="kv-grid">
+        <div><span>法的帰属</span>国家公的後見（育成キャンパス）</div>
+        <div><span>費用負担</span>1階現物保障（完全無償）＋教育バウチャー</div>
+        <div><span>大人との関係</span>登録メンターによる面会・精神的支援</div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="stage-3" aria-labelledby="stage-tab-3" hidden>
+      <div class="spec-label">STAGE 03 // ADULTHOOD, WORK &amp; LIVING（18歳〜現役期）</div>
+      <h3>成人・就労・生活：婚姻に代わる個別契約とケアの外部化</h3>
+      <ul class="bullets">
+        <li>国家による婚姻登録を廃止し、パートナーとの共同生活や資産共有は民法上の個別契約（パートナーシップ契約・信託）で規定する。</li>
+        <li>完全個室＋共有の食堂・ランドリー・ワークスペースを備えたコレクティブ・レジデンスを標準住宅とし、家事は官民二階建てのケア産業へ外部化する。</li>
+        <li>税・社会保険は個人単位に一本化され、「年収の壁」等の就業調整が消滅する。希望する成人は「登録メンター」として子どもと任意に交流できる。</li>
+      </ul>
+      <div class="kv-grid">
+        <div><span>対人関係</span>自由民事契約（婚姻登録なし）</div>
+        <div><span>居住</span>コレクティブ・レジデンス</div>
+        <div><span>税・社会保険</span>個人単位累進課税・完全個人年金</div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="stage-4" aria-labelledby="stage-tab-4" hidden>
+      <div class="spec-label">STAGE 04 // AGING, END-OF-LIFE &amp; DEATH（高齢期〜死後）</div>
+      <h3>老後・終末期・死：私的介護に依存しない自立保障と遺産の還流</h3>
+      <ul class="bullets">
+        <li>子や配偶者による私的介護を一切前提とせず、現役時代の個人拠出年金と1階部分の地域包括ケア網・ケアテック（見守り・排泄・移動支援ロボティクス）で生活を支える。</li>
+        <li>高齢者・障害者の24時間基礎生活支援、重度障害・終末期医療の無条件引き受けを「ラストリゾート機能」として公的に保障する。</li>
+        <li>血縁による自動相続・遺留分を廃止し、遺言・信託を完全自由化。生前贈与や遺言による指定がない遺産は全額「国家ケア・インフラ基金」へ国庫帰属する。</li>
+      </ul>
+      <div class="kv-grid">
+        <div><span>所得保障</span>完全個人年金（遺族・加給年金なし）</div>
+        <div><span>ケア</span>地域包括ケアテック＋ラストリゾート</div>
+        <div><span>資産承継</span>遺言・信託のみ（指定なき遺産は基金へ）</div>
+      </div>
+    </div>
+
+    <!-- ===== Section 03 ===== -->
+    <div class="spec-label" style="margin-top:28px;">Section 03 // Detailed Subsystem Specifications</div>
+    <h2 class="section-title" id="subsystems" style="margin-top:2px;">■ 3. 各サブシステムの詳細仕様</h2>
+    <p class="sub-note">法制・財政・ケア産業・養育・生殖・居住の6領域</p>
+
+    <!-- 3.1 -->
+    <div class="sub-head"><span class="no">3.1</span>法制・身分登録サブシステム</div>
+    <p>戸籍・婚姻・親権・法定相続といった血縁・世帯中心の法制度を解体し、個人IDと自由な民事契約へ再構築する。</p>
+    <table class="kpi-table">
+      <tr><th style="width:15%;">領域</th><th style="width:25%;">廃止される旧制度</th><th>新システム仕様（個人基盤・契約ベース）</th></tr>
+      <tr><td>身分登録</td><td>戸籍制度（世帯・続柄管理）</td><td><strong>個人ID基盤：</strong>出生と同時に固有IDを発行。生物学的由来は医療・遺伝学上のメタデータとしてのみ保持し、法的身分・権利義務とは完全に切り離す。</td></tr>
+      <tr><td>対人関係</td><td>婚姻届・法定扶養・貞操義務</td><td><strong>自由民事契約制：</strong>国家による婚姻登録を廃止。パートナーとの共同生活や資産共有は、民法上の個別契約（パートナーシップ契約・信託）で規定。</td></tr>
+      <tr><td>親権・後見</td><td>親権（私的支配と扶養義務）</td><td><strong>公的後見と登録メンター制：</strong>未成年者の法的後見・養育義務は国家（育成キャンパス）に帰属。希望する成人は「登録メンター」として面会・精神的支援を行う。</td></tr>
+      <tr><td>資産承継</td><td>法定相続・遺留分</td><td><strong>遺言・信託の完全自由化：</strong>血縁による自動相続を廃止。生前贈与や遺言による指定がない遺産は、全額「国家ケア・インフラ基金」へ国庫帰属。</td></tr>
+    </table>
+
+    <!-- 3.2 -->
+    <div class="sub-head"><span class="no">3.2</span>財政・税制・社会保障アーキテクチャ</div>
+    <p>世帯維持を前提とした税優遇と現金給付を全廃して「国家ケア・インフラ基金」へ一元化し、現物インフラとマクロ経済好循環を創出する。</p>
+    <div class="card-row">
+      <div class="card"><span class="tag">Fiscal Integration 01</span><span class="ttl">税制の個人フラット化</span>配偶者控除、配偶者特別控除、扶養控除、生命保険料控除を全廃し、すべての所得に対して個人単位の累進課税へ一本化する。</div>
+      <div class="card"><span class="tag">Fiscal Integration 02</span><span class="ttl">社会保険の完全個人化</span>国民年金第3号被保険者制度、遺族年金、加給年金を廃止。全成人が個人として保険料を拠出・受給する完全個人年金へ移行する。</div>
+      <div class="card"><span class="tag">Fiscal Integration 03</span><span class="ttl">現金給付の現物転換</span>児童手当、出産一時金等の現金給付を廃止し、全額を「育成キャンパス運営費」「生殖インフラ」「ケアバウチャー原資」へ直結させる。</div>
+    </div>
+    <div class="note"><span class="gdp">GDP</span><strong>マクロ経済の好循環メカニズム：</strong>「年収の壁」等の就業調整インセンティブが消滅して労働参加率が最大化すると同時に、これまで無償だった家事・育児・介護・生殖の産業化が新たな法人税・消費税・所得税の歳入基盤を形成する。</div>
+
+    <!-- 3.3 -->
+    <div class="sub-head"><span class="no">3.3</span>官民ハイブリッド・ケア産業（二階建てモデル）</div>
+    <p>ケア領域を「ナショナル・ミニマム（1階）」と「付加価値市場（2階）」に分離し、行政硬直化と市場格差の双方を回避する。</p>
+    <div class="tier upper">
+      <div class="tier-name">2階：付加価値市場</div>
+      <div class="tier-meta">自由市場・可処分所得決済（自己負担・サブスク）／担い手：民間スタートアップ・サービス産業</div>
+      <div class="card-row">
+        <div class="card"><span class="ttl">教育・育成オプション</span>高度な個別専門教育、習い事、パーソナルチューター、特別プログラム</div>
+        <div class="card"><span class="ttl">医療・生殖・コンシェルジュ</span>選択的生殖医療オプション、予防医療、パーソナルコンシェルジュ</div>
+        <div class="card"><span class="ttl">生活インフラ・ロボティクス</span>集合住宅併設のコミュニティ食堂、家事ロボティクス運用代行</div>
+      </div>
+    </div>
+    <div class="tier lower">
+      <div class="tier-name">1階：ナショナル・ミニマム</div>
+      <div class="tier-meta">公的保障・現物／電子バウチャー支給（税・社会保険料）／担い手：行政直営＋認定民間事業者の準市場競争</div>
+      <div class="card-row">
+        <div class="card"><span class="ttl">集約型養育の完全無償提供</span>0〜18歳の衣食住・医療・基礎教育のユニバーサル現物保障</div>
+        <div class="card"><span class="ttl">公的生殖インフラ</span>過渡期の医学的代理出産／第4フェーズの人工子宮標準利用枠（1〜2回分）</div>
+        <div class="card"><span class="ttl">ラストリゾート機能</span>高齢者・障害者の24時間基礎生活支援、重度障害・終末期医療の無条件引き受け</div>
+      </div>
+    </div>
+    <div class="note"><strong>ケアワーカーの高度専門職化（処遇担保規定）：</strong>1階部分の公定価格を高水準に設定し、保育・教育・介護・生殖ケア従事者の報酬と社会的ステータスを医師や高度専門職と同等に引き上げることで、無償労働の「低賃金労働への置き換え（階級間転化）」を構造的に防止する。</div>
+
+    <!-- 3.4 -->
+    <div class="sub-head"><span class="no">3.4</span>集約型養育システム（ユニバーサル・育成キャンパス）</div>
+    <p class="sub-note" style="margin:0;">原則全児童対象・オプトアウト方式</p>
+    <p>すべての子どもを家庭環境格差（「親ガチャ」）から切り離す標準インフラ。家庭養育を希望する場合のみ厳格な審査と全額自己負担を課す。</p>
+    <div class="card-row">
+      <div class="card"><span class="tag">0〜2歳｜乳幼児期</span><span class="ttl">小規模アタッチメント・ユニット</span>愛着形成（アタッチメント）の欠如やホスピタリズムを防ぐため、キャンパス内に定員3〜4名単位の独立居住区画を分散配置。シフト制を排し、高待遇の専任担当ケアワーカー（キーパーソン）を固定配置する。<span class="metric">重点指標：情緒的安定・愛着対象の一貫性</span></div>
+      <div class="card"><span class="tag">3〜12歳｜児童期</span><span class="ttl">タウン型育成キャンパス</span>住居・食堂・診療所・図書館・運動場・自然環境を統合したコミュニティで生活習慣と社会性を育みつつ、AI個別最適カリキュラムを導入することで画一的な管理教育を排除する。<span class="metric">重点指標：社会性形成・個性の伸長</span></div>
+      <div class="card"><span class="tag">13〜18歳｜青年期</span><span class="ttl">自立準備ボーディング</span>プライバシーを確保した個室寮へ移行。個人アカウントに支給される教育バウチャーを自ら配分して専門科目や民間教育（2階部分）を選択し、インターン等を通じ社会参画への移行を進める。<span class="metric">重点指標：自己決定権・社会的自立</span></div>
+    </div>
+
+    <!-- 3.5 -->
+    <div class="sub-head"><span class="no">3.5</span>生殖インフラの進化</div>
+    <p class="sub-note" style="margin:0;">代理出産から人工子宮（Ectogenesis）への段階的外部化</p>
+    <div class="card-row two">
+      <div class="card"><span class="tag">過渡期仕様（第1〜3フェーズ）</span><span class="ttl">ライセンス制代理出産</span>国家生殖管理庁の厳格なライセンス制の下で代理出産およびARTを運用。代理母には高額な公定報酬と生涯医療保障を付与し、出生児は自動的に育成キャンパスへ移行することで親権紛争を構造的にゼロ化する。</div>
+      <div class="card"><span class="tag">最終仕様（第4フェーズ）</span><span class="ttl">人工子宮インフラ標準化</span>人工子宮（体外発生システム：Ectogenesis）の実用化に伴い、生身の他者に負担を強いる代理出産は原則禁止となる。全国民に「生涯1〜2回分の人工子宮利用バウチャー」が無償付与され、妊娠・出産の身体的・時間的コストにおけるジェンダー差は完全ゼロに到達する。</div>
+    </div>
+
+    <!-- 3.6 -->
+    <div class="sub-head"><span class="no">3.6</span>大人の居住・コミュニティと老後設計</div>
+    <p class="sub-note" style="margin:0;">「世帯住宅」の消滅と自立型コレクティブ・レジデンスへの転換</p>
+    <div class="card-row two">
+      <div class="card"><span class="ttl">居住インフラの転換：コレクティブ・レジデンス</span>ファミリー向け住宅（nLDK）の供給を終え、「完全個室（プライバシー空間）」＋「共有の食堂・ランドリー・ワークスペース・ラウンジ」を備えた集合住宅を都市の標準住宅とする。家事労働のスケールメリットと緩やかな社会的繋がりを両立する。</div>
+      <div class="card"><span class="ttl">老後と終末期の自立保障</span>子や配偶者による私的介護を一切前提とせず、現役時代の個人拠出年金と1階部分の地域包括ケア網・ケアテック（見守り・排泄・移動支援ロボティクス）およびラストリゾート医療によって最期まで個人の尊厳を維持する。</div>
+    </div>
+
+    <!-- ===== Section 04 ===== -->
+    <div class="spec-label" style="margin-top:28px;">Section 04 // Macro Population &amp; Constitutional Safeguards</div>
+    <h2 class="section-title" id="governance" style="margin-top:2px;">■ 4. マクロ人口政策と統治ガバナンス（第4フェーズの安全装置）</h2>
+    <p class="sub-note">管理社会化・優生思想・政治利用を防ぐ4重の憲法規定</p>
+    <p>生殖と養育が社会インフラへ集約された社会では、国家による管理の肥大化や優生思想の暴走を防ぐための厳格な統治ガバナンスが不可欠となる。以下の4つの制度的安全装置（セーフガード）を憲法上の基本権規定として組み込む。</p>
+    <div class="card-row two">
+      <div class="safeguard"><span class="tag">Safeguard 01 // 権力分立</span><span class="ttl">中央生殖・人口委員会の独立性</span>人工子宮インフラの稼働枠（出生クォータ）および人口計画の決定権は、時の政権（内閣・議会）による労働力操作や政治利用を防ぐため、中央銀行と同等の独立性を持つ憲法上の機関「中央生殖・人口委員会」へ委譲する。</div>
+      <div class="safeguard"><span class="tag">Safeguard 02 // 人口安定化</span><span class="ttl">「公共世代（Public-born Citizens）」制度</span>個人の申請による出生数が育成キャンパスの受入定員・適正人口を下回る場合、匿名配偶子バンクと人工子宮を用いて特定の遺伝的親を持たない「公共世代」を計画的に誕生・育成する。個人の生殖意欲の変動に左右されない持続可能な人口構造を維持する。</div>
+      <div class="safeguard"><span class="tag">Safeguard 03 // 遺伝的多様性保護</span><span class="ttl">優生思想・デザイナーベビーの憲法上の禁止</span>受精卵の着床前診断やゲノム編集は、重篤な致死性・遺伝性疾患の治療目的に厳格に限定し、知能・容姿・身体能力の選別やエンハンスメント（能力増強）を憲法レベルで禁止する。人類の遺伝的多様性を公共財として法的に保護する。</div>
+      <div class="safeguard"><span class="tag">Safeguard 04 // 思想・教育の多元性</span><span class="ttl">育成キャンパスにおける多様性保障</span>国家による単一の価値観の刷り込みを防ぐため、育成キャンパスの運営主体には多様な教育理念を持つ認定民間法人・NPOの参入を義務づけ、子ども本人および登録メンターがキャンパスやカリキュラムを選択・転籍できる権利を保障する。</div>
+    </div>
+
+    <!-- ===== Section 05 ===== -->
+    <div class="spec-label" style="margin-top:28px;">Section 05 // Implementation Roadmap</div>
+    <h2 class="section-title" id="roadmap" style="margin-top:2px;">■ 5. 全4フェーズ移行ロードマップ</h2>
+    <p class="sub-note">フェーズをクリックしてマイルストーンと社会指標を比較</p>
+
+    <div class="selector" role="tablist" aria-label="移行フェーズ" data-group="phase">
+      <button type="button" role="tab" id="phase-tab-1" aria-controls="phase-1" aria-selected="true">
+        <span class="tag">PHASE 01（1〜5年目）</span>制度並走・先行投資期
+      </button>
+      <button type="button" role="tab" id="phase-tab-2" aria-controls="phase-2" aria-selected="false" tabindex="-1">
+        <span class="tag">PHASE 02（6〜15年目）</span>標準モデルの逆転期
+      </button>
+      <button type="button" role="tab" id="phase-tab-3" aria-controls="phase-3" aria-selected="false" tabindex="-1">
+        <span class="tag">PHASE 03（16〜25年目）</span>個人単位社会・定常期
+      </button>
+      <button type="button" role="tab" id="phase-tab-4" aria-controls="phase-4" aria-selected="false" tabindex="-1">
+        <span class="tag">PHASE 04（26年目以降）</span>技術的完全外部化期
+      </button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="phase-1" aria-labelledby="phase-tab-1">
+      <div class="spec-label">PHASE 01 // 1〜5年目</div>
+      <h3>制度並走・インフラ先行投資期</h3>
+      <p>既存婚姻世帯の急激な不利益（既得権侵害）を回避しつつ、新規の家族形成を個人契約ベースへ切り替え、次世代インフラの先行実装と研究開発を立ち上げる導入フェーズ。</p>
+      <p><strong style="color:#ffff66;">主要マイルストーン</strong></p>
+      <ul class="checks">
+        <li>既存婚姻世帯の既得権を保護しつつ、新規の婚姻届受付を終了し「自由民事契約制」へ移行。</li>
+        <li>国家生殖管理庁を設立し、ライセンス制代理出産および人工子宮（Ectogenesis）研究開発プロジェクトを始動。</li>
+        <li>モデル都市における「育成キャンパス」「ケアバウチャー」「コレクティブ住宅」を先行稼働。</li>
+      </ul>
+      <p><strong style="color:#ffff66;">フェーズ別システム稼働ステータス</strong></p>
+      <table class="kpi-table">
+        <tr><th style="width:28%;">婚姻・対人法制</th><td>新規受付終了（既存婚姻は経過措置で並存）</td></tr>
+        <tr><th>養育インフラ</th><td>モデル都市先行稼働（任意選択・無償枠拡大）</td></tr>
+        <tr><th>生殖・出産インフラ</th><td>ライセンス制代理出産・ART制度化開始</td></tr>
+        <tr><th>財政・社会保障</th><td>先行投資基金の創設・控除縮小の事前周知</td></tr>
+      </table>
+    </div>
+
+    <div class="panel" role="tabpanel" id="phase-2" aria-labelledby="phase-tab-2" hidden>
+      <div class="spec-label">PHASE 02 // 6〜15年目</div>
+      <h3>標準モデルの逆転期</h3>
+      <p>育成キャンパスと個人単位の制度を「選択肢」から「標準（デフォルト）」へ逆転させ、世帯単位の税制・給付を段階的に縮退させながら、その財源を全国のケアインフラへ振り向けるフェーズ。</p>
+      <p><strong style="color:#ffff66;">主要マイルストーン</strong></p>
+      <ul class="checks">
+        <li>新生児のデフォルト養育先を「育成キャンパス」へ切り替え（オプトアウト方式の全面適用）。</li>
+        <li>配偶者控除・第3号被保険者・児童手当を段階的に廃止し、財源をケアワーカーの高待遇化と全国キャンパス網へ全投入。</li>
+      </ul>
+      <p><strong style="color:#ffff66;">フェーズ別システム稼働ステータス</strong></p>
+      <table class="kpi-table">
+        <tr><th style="width:28%;">婚姻・対人法制</th><td>自由民事契約制が標準（既存婚姻は経過措置を継続）</td></tr>
+        <tr><th>養育インフラ</th><td>新生児の標準養育先をキャンパスへ切替・全国網を整備</td></tr>
+        <tr><th>生殖・出産インフラ</th><td>ライセンス制代理出産・ARTを本格運用（人工子宮は研究開発継続）</td></tr>
+        <tr><th>財政・社会保障</th><td>配偶者控除・第3号・児童手当を段階的廃止し、ケア財源へ転換</td></tr>
+      </table>
+    </div>
+
+    <div class="panel" role="tabpanel" id="phase-3" aria-labelledby="phase-tab-3" hidden>
+      <div class="spec-label">PHASE 03 // 16〜25年目</div>
+      <h3>個人単位社会・定常期</h3>
+      <p>世帯単位の制度が完全に終了し、全人口が個人ID基盤の下で養育・生活・老後インフラを利用する定常状態に到達するフェーズ。</p>
+      <p><strong style="color:#ffff66;">主要マイルストーン</strong></p>
+      <ul class="checks">
+        <li>世帯単位の税制・社会保障を完全に終了。全人口が個人ID基盤の下で養育・生活・老後インフラを享受する定常状態へ到達。</li>
+      </ul>
+      <p><strong style="color:#ffff66;">フェーズ別システム稼働ステータス</strong></p>
+      <table class="kpi-table">
+        <tr><th style="width:28%;">婚姻・対人法制</th><td>個人ID基盤と自由民事契約制による定常運用</td></tr>
+        <tr><th>養育インフラ</th><td>全国キャンパス網による標準養育が定常化</td></tr>
+        <tr><th>生殖・出産インフラ</th><td>ライセンス制代理出産・ARTを継続（人工子宮の実用化準備）</td></tr>
+        <tr><th>財政・社会保障</th><td>世帯単位の税制・社会保障を完全終了し、個人単位へ一本化</td></tr>
+      </table>
+    </div>
+
+    <div class="panel" role="tabpanel" id="phase-4" aria-labelledby="phase-tab-4" hidden>
+      <div class="spec-label">PHASE 04 // 26年目以降（技術実用化後）</div>
+      <h3>技術的完全外部化期</h3>
+      <p>人工子宮の実用化を受けて生殖を技術的に完全外部化し、独立機関による人口ガバナンスと憲法上の安全装置を本格的に稼働させるフェーズ。</p>
+      <p><strong style="color:#ffff66;">主要マイルストーン</strong></p>
+      <ul class="checks">
+        <li>人工子宮インフラを全国配備し、人間による代理出産を原則廃止。</li>
+        <li>独立機関「中央生殖・人口委員会」によるインフラ連動型の人口制御および「公共世代」制度を本格運用。</li>
+      </ul>
+      <p><strong style="color:#ffff66;">フェーズ別システム稼働ステータス</strong></p>
+      <table class="kpi-table">
+        <tr><th style="width:28%;">婚姻・対人法制</th><td>個人契約制の定常運用</td></tr>
+        <tr><th>養育インフラ</th><td>「公共世代」を含む全児童を多様な運営主体のキャンパスで受入れ</td></tr>
+        <tr><th>生殖・出産インフラ</th><td>人工子宮へ完全移行（生涯1〜2回分の利用バウチャーを無償付与）</td></tr>
+        <tr><th>財政・社会保障／統治</th><td>中央生殖・人口委員会が出生クォータを独立して決定</td></tr>
+      </table>
+    </div>
+
+    <p><strong style="color:#ffff66;">全4フェーズ・マイルストーン一覧マトリクス</strong>　<span class="spec-label">全体俯瞰ビュー</span></p>
+    <table class="kpi-table">
+      <tr><th style="width:22%;">フェーズ</th><th style="width:16%;">期間目安</th><th>主要な制度・インフラ移行マイルストーン</th></tr>
+      <tr><td><strong>第1フェーズ</strong><br>制度並走・先行投資期</td><td>1〜5年目</td><td><ul>
+        <li>既存婚姻世帯の既得権を保護しつつ、新規の婚姻届を廃止し「自由民事契約制」へ移行。</li>
+        <li>国家生殖管理庁を設立し、ライセンス制代理出産および人工子宮研究開発プロジェクトを始動。</li>
+        <li>モデル都市における「育成キャンパス」「ケアバウチャー」「コレクティブ住宅」を先行稼働。</li>
+      </ul></td></tr>
+      <tr><td><strong>第2フェーズ</strong><br>標準モデルの逆転期</td><td>6〜15年目</td><td><ul>
+        <li>新生児のデフォルト養育先を「育成キャンパス」へ切り替え（オプトアウト方式の全面適用）。</li>
+        <li>配偶者控除・第3号被保険者・児童手当を段階的に廃止し、財源をケアワーカーの高待遇化と全国キャンパス網へ全投入。</li>
+      </ul></td></tr>
+      <tr><td><strong>第3フェーズ</strong><br>個人単位社会・定常期</td><td>16〜25年目</td><td><ul>
+        <li>世帯単位の税制・社会保障を完全に終了。全人口が個人ID基盤の下で養育・生活・老後インフラを享受する定常状態へ到達。</li>
+      </ul></td></tr>
+      <tr><td><strong>第4フェーズ</strong><br>技術的完全外部化期</td><td>26年目以降<br>（技術実用化後）</td><td><ul>
+        <li>人工子宮インフラを全国配備し、人間による代理出産を原則廃止。</li>
+        <li>独立機関「中央生殖・人口委員会」によるインフラ連動型の人口制御および「公共世代」制度を本格運用。</li>
+      </ul></td></tr>
+    </table>
+
+    <hr class="plain">
+
+    <p style="text-align:center;">国家社会システム最終統合マスタープラン — 脱婚姻・全ライフサイクル社会化モデル<br>
+    <span class="spec-label">System Architecture Specification // All Lifecycle Socialization Blueprint</span></p>
+
+    <div class="copy-area">
+      <button type="button" class="copy-btn" id="copy-summary">マスタープランの要旨をコピー</button><br>
+      <span class="toast" id="copy-toast" role="status" aria-live="polite"></span>
+    </div>
+
+    <div class="badge-row">
+      <span class="badge">Best Viewed 800x600</span>
+      <span class="badge">相互リンク募集中</span>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p>あなたは <span class="counter">000400</span> 人目の訪問者です</p>
+    <p>Copyright(C) 20XX 人口減少対応プラン研究会 All Rights Reserved.<br>
+    本ページは議論のたたき台として公開する個人的な試案です。リンクフリー。</p>
+  </div>
+
+</div>
+
+<script>
+  // ステージ選択・フェーズタブの切り替え
+  document.querySelectorAll('.selector[role="tablist"]').forEach(function (list) {
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    function select(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (next) { e.preventDefault(); select(next); next.focus(); }
+      });
+    });
+  });
+
+  // 要旨のクリップボードコピー
+  var SUMMARY = [
+    '【Master Plan Architecture v4.0】国家社会システム最終統合マスタープラン：脱婚姻・全ライフサイクル社会化モデル',
+    '',
+    '■ 基本公理',
+    '01 完全個人単位主義：法的主体は自然人（個人）のみ。世帯・家族・夫婦・親権の法的単位を廃止。',
+    '02 再生産プロセスの段階的・完全外部化：養育・家事・介護から生殖（妊娠・出産）まで段階的に外部化。',
+    '03 現物・インフラ直結型再分配：世帯向け税控除・現金給付を全廃し、現物インフラと個人バウチャーへ投入。',
+    '04 統治権力の分立と倫理的歯止め：人口・生殖管理権を行政府から独立させ、自己決定権と遺伝的多様性を憲法で保護。',
+    '',
+    '■ ライフサイクル',
+    'Stage 01 生殖・誕生：ライセンス制代理出産から人工子宮へ。出生と同時に個人IDを発行。',
+    'Stage 02 養育・教育：ユニバーサル・育成キャンパス（オプトアウト制）。',
+    'Stage 03 成人・就労・生活：婚姻廃止・自由民事契約制、コレクティブ住宅、登録メンター制。',
+    'Stage 04 老後・終末期・死：個人年金とケアテック・ラストリゾート保障。指定なき遺産はケア基金へ。',
+    '',
+    '■ 移行ロードマップ',
+    '第1フェーズ（1〜5年目）制度並走・先行投資期',
+    '第2フェーズ（6〜15年目）標準モデルの逆転期',
+    '第3フェーズ（16〜25年目）個人単位社会・定常期',
+    '第4フェーズ（26年目以降）技術的完全外部化期'
+  ].join('\n');
+
+  var toast = document.getElementById('copy-toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2500);
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  document.getElementById('copy-summary').addEventListener('click', function () {
+    var done = function () { showToast('マスタープランの要旨をクリップボードにコピーしました'); };
+    var fail = function () { showToast('コピーできませんでした。お手数ですが手動で選択してください'); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(SUMMARY).then(done, function () {
+        fallbackCopy(SUMMARY) ? done() : fail();
+      });
+    } else {
+      fallbackCopy(SUMMARY) ? done() : fail();
+    }
+  });
+</script>
+
+</body>
+</html>
