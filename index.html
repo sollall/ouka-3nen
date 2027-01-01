@@ -2,89 +2,107 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>おうか三年　ページ一覧</title>
-<link rel="stylesheet" href="css/gov-base.css">
-<style>
-  ul.pagelist {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  ul.pagelist li {
-    border: 1px solid #000080;
-    background-color: #eef0ff;
-    margin-bottom: 10px;
-    padding: 10px 14px;
-  }
-  ul.pagelist a {
-    color: #0000ff;
-    font-size: 15px;
-    font-weight: bold;
-    text-decoration: underline;
-  }
-  ul.pagelist a:visited {
-    color: #800080;
-  }
-  ul.pagelist .desc {
-    display: block;
-    font-size: 12px;
-    color: #333333;
-    margin-top: 4px;
-    font-weight: normal;
-  }
-</style>
+<meta name="description" content="おうか三年の政策集。公開中の提言・風刺ページの一覧です。">
+<link rel="stylesheet" href="css/site.css">
 </head>
-<body>
+<body id="page-top">
+<a class="skip" href="#main">本文へ</a>
 
-<table class="outer" cellspacing="0" cellpadding="0">
-  <tr><td class="header">
-    <h1>ページ一覧</h1>
-    <div class="sub">こちらから各ページをご覧いただけます</div>
-  </td></tr>
+<div class="wrap">
+  <header class="site-header">
+    <a class="site-name" href="index.html">おうか三年<small>政策集</small></a>
+    <p class="site-note">個人による試案・風刺サイト（行政機関のサイトではありません）</p>
+  </header>
+  <nav class="gnav" aria-label="メインメニュー">
+    <ul>
+      <li><a href="index.html" aria-current="page">ホーム</a></li>
+      <li><a href="index.html#kihon">基本的な考え方</a></li>
+      <li><a href="index.html#pages">公開中のページ</a></li>
+      <li><a href="tenbaicho.html">転売庁</a></li>
+    </ul>
+  </nav>
 
-  <tr><td class="content">
+  <div class="layout">
+    <main id="main">
+      <ol class="crumb" aria-label="現在位置"><li aria-current="page">ホーム</li></ol>
+      <h1>ページ一覧</h1>
 
-    <h2 class="section">■ 基本的な考え方</h2>
-    <p>
-      今後の日本社会においては、ヒト・モノ・カネ・情報といった限られた資源を、従来の用途や役割に固定したまま抱え込むのではなく、その時々において最も適切に活用できる主体へと配分し、最大限効率的に機能させていくことが重要である。<br>
-      これまで、これらの資源は「維持・保全すべきもの」として位置づけられ、既存の制度や慣行の中に留め置かれる傾向にあった。しかしながら、社会構造の変化が加速する中にあっては、ヒト・モノ・カネ・情報を固定的な役割から解放し、より高い価値を生み出す用途へと機動的に転換していくことが、今後の国力の維持・向上の観点から不可欠である。<br>
-      本政策集は、こうした基本的な考え方に基づき、ヒト・モノ・カネ・情報を従来の枠組みから解放し、最大限の効率性をもって循環させることを基本方針として、各分野における具体的な取組を取りまとめたものである。
+      <p>こちらから各ページをご覧いただけます</p>
+
+      <nav class="tiles" aria-label="各ページへのリンク">
+        <a class="tile" href="shoushika-teigen.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-8 12-8 12 0M14 15c4-3 8 0 8 5"/></svg><span>人口減少対応<small>（労働市場再設計）</small></span></a>
+        <a class="tile" href="jinko-shusshou-teigen.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5h10v16M14 10h6v11M2 21h20M7 9h4M7 13h4M7 17h4"/></svg><span>人工出生<small>（養育一貫センター）</small></span></a>
+        <a class="tile" href="raidoshea-teigen.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17v-5l3-6h12l3 6v5zM3 12h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span>ライドシェア<small>（自動運転・タクシー）</small></span></a>
+        <a class="tile" href="anrakushi-teigen.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C-4 11 6 0 12 7c6-7 16 4 0 14z"/></svg><span>安楽死制度<small>（終末期の自己決定）</small></span></a>
+        <a class="tile" href="ranshi-teikyo-teigen.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="13" cy="11" r="3.5"/></svg><span>卵子提供<small>（制度化）</small></span></a>
+        <a class="tile" href="tenbaicho.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h9l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.5"/></svg><span>転売庁<small>（転売立国推進特別委員会）</small></span></a>
+      </nav>
+
+      <h2 id="kihon">基本的な考え方</h2>
+      <p>      今後の日本社会においては、ヒト・モノ・カネ・情報といった限られた資源を、従来の用途や役割に固定したまま抱え込むのではなく、その時々において最も適切に活用できる主体へと配分し、最大限効率的に機能させていくことが重要である。</p>
+      <p>      これまで、これらの資源は「維持・保全すべきもの」として位置づけられ、既存の制度や慣行の中に留め置かれる傾向にあった。しかしながら、社会構造の変化が加速する中にあっては、ヒト・モノ・カネ・情報を固定的な役割から解放し、より高い価値を生み出す用途へと機動的に転換していくことが、今後の国力の維持・向上の観点から不可欠である。</p>
+      <p>      本政策集は、こうした基本的な考え方に基づき、ヒト・モノ・カネ・情報を従来の枠組みから解放し、最大限の効率性をもって循環させることを基本方針として、各分野における具体的な取組を取りまとめたものである。
     </p>
 
-    <h2 class="section">■ 公開中のページ</h2>
-    <ul class="pagelist">
-      <li>
-        <a href="tenbaicho.html">転売庁　公式ホームページ｜転売立国推進特別委員会</a>
-        <span class="desc">「転売立国」の実現に向けた基本方針等を掲載する架空の風刺サイトです。</span>
-      </li>
-      <li>
-        <a href="shoushika-teigen.html">人口減少対応・労働市場再設計に関する提言</a>
-        <span class="desc">生成AI・自動化の進展を前提とした人口政策の見直し試案です。</span>
-      </li>
-      <li>
-        <a href="jinko-shusshou-teigen.html">人工出生・養育一貫センター構想に関する提言</a>
-        <span class="desc">家族という単位を経由しない出生・養育インフラの設計試案です。</span>
-      </li>
-      <li>
-        <a href="raidoshea-teigen.html">ライドシェア・自動運転によるタクシー事業参入障壁緩和に関する提言</a>
-        <span class="desc">供給規制から安全・品質規制への転換を前提とした旅客運送市場再設計の試案です。</span>
-      </li>
-      <li>
-        <a href="anrakushi-teigen.html">安楽死制度導入に関する提言</a>
-        <span class="desc">終末期における自己決定権と医療資源配分を巡る制度設計試案です。</span>
-      </li>
-      <li>
-        <a href="ranshi-teikyo-teigen.html">卵子提供制度化に関する提言</a>
-        <span class="desc">経済的困窮を理由とした卵子提供・代理出産の広がりを前提とした制度設計試案です。</span>
-      </li>
-    </ul>
+      <h2 id="pages">公開中のページ</h2>
+      <ul class="list pages">
+        <li><a href="tenbaicho.html"><b>転売庁　公式ホームページ｜転売立国推進特別委員会</b></a><span>「転売立国」の実現に向けた基本方針等を掲載する架空の風刺サイトです。</span></li>
+        <li><a href="shoushika-teigen.html"><b>人口減少対応・労働市場再設計に関する提言</b></a><span>生成AI・自動化の進展を前提とした人口政策の見直し試案です。</span></li>
+        <li><a href="jinko-shusshou-teigen.html"><b>人工出生・養育一貫センター構想に関する提言</b></a><span>家族という単位を経由しない出生・養育インフラの設計試案です。</span></li>
+        <li><a href="raidoshea-teigen.html"><b>ライドシェア・自動運転によるタクシー事業参入障壁緩和に関する提言</b></a><span>供給規制から安全・品質規制への転換を前提とした旅客運送市場再設計の試案です。</span></li>
+        <li><a href="anrakushi-teigen.html"><b>安楽死制度導入に関する提言</b></a><span>終末期における自己決定権と医療資源配分を巡る制度設計試案です。</span></li>
+        <li><a href="ranshi-teikyo-teigen.html"><b>卵子提供制度化に関する提言</b></a><span>経済的困窮を理由とした卵子提供・代理出産の広がりを前提とした制度設計試案です。</span></li>
+      </ul>
 
-  </td></tr>
+      <p class="to-top"><a href="#page-top">このページの先頭へ</a></p>
+    </main>
 
-  <tr><td class="footer">
-    Copyright (C) おうか三年. All Rights Reserved.
-  </td></tr>
-</table>
+    <aside class="side">
+      <nav class="side-box" aria-label="公開中のページ">
+        <h2>公開中のページ</h2>
+        <ul>
+          <li><a href="shoushika-teigen.html">人口減少対応<br><small>労働市場再設計</small></a></li>
+          <li><a href="jinko-shusshou-teigen.html">人工出生<br><small>養育一貫センター</small></a></li>
+          <li><a href="raidoshea-teigen.html">ライドシェア<br><small>自動運転・タクシー</small></a></li>
+          <li><a href="anrakushi-teigen.html">安楽死制度<br><small>終末期の自己決定</small></a></li>
+          <li><a href="ranshi-teikyo-teigen.html">卵子提供<br><small>制度化</small></a></li>
+          <li><a href="tenbaicho.html">転売庁<br><small>転売立国推進特別委員会</small></a></li>
+        </ul>
+      </nav>
+    </aside>
+  </div>
+
+  <footer>
+    <div class="foot-crumb"><ol class="crumb"><li aria-current="page">ホーム</li></ol></div>
+    <div class="foot-map">
+      <div>
+        <h2>人口・家族</h2>
+        <ul>
+          <li><a href="shoushika-teigen.html">人口減少対応・労働市場再設計に関する提言</a></li>
+          <li><a href="jinko-shusshou-teigen.html">人工出生・養育一貫センター構想に関する提言</a></li>
+          <li><a href="ranshi-teikyo-teigen.html">卵子提供制度化に関する提言</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>交通・医療</h2>
+        <ul>
+          <li><a href="raidoshea-teigen.html">ライドシェア・自動運転によるタクシー事業参入障壁緩和に関する提言</a></li>
+          <li><a href="anrakushi-teigen.html">安楽死制度導入に関する提言</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>風刺企画</h2>
+        <ul>
+          <li><a href="tenbaicho.html">転売庁　公式ホームページ｜転売立国推進特別委員会</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-note"><p>本サイトは個人が作成した試案・風刺であり、国の行政機関その他の実在する団体とは関係ありません。</p></div>
+    <div class="foot-copy"><p>Copyright (C) おうか三年. All Rights Reserved.</p></div>
+  </footer>
+</div>
 
 </body>
 </html>
